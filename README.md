@@ -1,66 +1,89 @@
-## Foundry
+# Foundry ERC20
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+![Smart Contract Development](https://img.shields.io/badge/Focus-Smart%20Contract%20Development-blue)
+![Education](https://img.shields.io/badge/Learning-Cyfrin%20Updraft-orange)
+![License](https://img.shields.io/badge/License-MIT%20License-yellow)
 
-Foundry consists of:
+A Foundry project containing a standard OpenZeppelin ERC20 token and a small
+manual ERC20-style implementation for learning.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Contracts
 
-## Documentation
+- `src/OurToken.sol` — `OurToken` (symbol `OT`) mints a configurable initial
+  supply to the deploying address.
+- `src/ManualToken.sol` — an educational implementation with a fixed 100-token
+  supply, balance lookup, and safe transfers.
+- `script/DeployOurToken.s.sol` — deploys `OurToken` with an initial supply of
+  1000 ether base units.
+- `test/OurToken.t.sol` — unit and fuzz tests for balances, allowances,
+  transfers, supply, and deployment.
 
-https://book.getfoundry.sh/
+## Requirements
 
-## Usage
+- Foundry (`forge`, `cast`, and `anvil`)
+- Git, for OpenZeppelin and Forge Standard Library dependencies
 
-### Build
-
-```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
+Install dependencies:
 
 ```shell
-$ forge fmt
+forge install
 ```
 
-### Gas Snapshots
+## Common Commands
 
 ```shell
-$ forge snapshot
+forge build
+forge test
+forge fmt
+forge fmt --check
 ```
 
-### Anvil
+The Makefile provides shortcuts:
 
 ```shell
-$ anvil
+make build
+make test
+make format
+make anvil
+make deploy
 ```
 
-### Deploy
+## Deploy Locally
+
+Start an Anvil node:
 
 ```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+make anvil
 ```
 
-### Cast
+In another terminal, deploy `OurToken`:
 
 ```shell
-$ cast <subcommand>
+make deploy
 ```
 
-### Help
+## Deploy to Sepolia
+
+Set the required environment variables, then run:
 
 ```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+export SEPOLIA_RPC_URL="<rpc-url>"
+export ACCOUNT="<keystore-account-name>"
+export SENDER="<deployer-address>"
+export ETHERSCAN_API_KEY="<etherscan-api-key>"
+make deploy-sepolia
 ```
+
+Foundry documentation: <https://book.getfoundry.sh/>
+
+---
+
+## Acknowledgements
+
+Built following the [Cyfrin Updraft](https://updraft.cyfrin.io/) Foundry DeFi course by Patrick Collins.
+
+---
+
+## License
+
+[MIT](LICENSE)
